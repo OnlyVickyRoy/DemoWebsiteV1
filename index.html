@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Brand Name</title>
+
+  <!-- Basic styling -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: #f9fafb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 8, 22, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-logo span {
+      color: #facc15;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(148, 163, 184, 0.18);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 3fr 2fr;
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(55, 65, 81, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      margin-bottom: 1rem;
+    }
+
+    .hero-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3.2vw + 1rem, 3rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, #facc15, #e11d48);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: #9ca3af;
+      max-width: 32rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #f97316, #facc15);
+      color: #111827;
+      box-shadow: 0 18px 35px rgba(248, 165, 3, 0.35);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 40px rgba(248, 165, 3, 0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.6);
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .hero-card {
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.3), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.25), transparent 55%),
+        rgba(15, 23, 42, 0.96);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #e5e7eb;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-stat {
+      padding: 0.7rem 0.6rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .hero-stat h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-stat p {
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .hero-pill {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 3.5rem 0;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      max-width: 32rem;
+    }
+
+    /* Services */
+    .cards-grid {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    @media (min-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top, rgba(30, 64, 175, 0.4), transparent 55%),
+        rgba(15, 23, 42, 0.98);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .card span {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    /* Gallery / features */
+    .gallery-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 2fr 1.2fr;
+      }
+    }
+
+    .gallery-main,
+    .gallery-side {
+      border-radius: 1.3rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 1rem;
+      background: radial-gradient(circle at top left, rgba(236, 72, 153, 0.24), transparent 55%),
+        rgba(15, 23, 42, 0.98);
+      min-height: 180px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .gallery-main-content h3,
+    .gallery-side h3 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-main-content p,
+    .gallery-side p {
+      font-size: 0.83rem;
+      color: #9ca3af;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1.4fr 1.6fr;
+      }
+    }
+
+    .contact-card {
+      border-radius: 1.2rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 1.2rem;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .contact-card p {
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-details {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .contact-details div {
+      margin-bottom: 0.3rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      margin-bottom: 0.1rem;
+      display: block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 1px rgba(248, 150, 30, 0.6);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 1.5rem 0;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      opacity: 0.85;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <div class="nav-logo">YOUR<span>BRAND</span></div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-tag">
+            <div class="hero-tag-dot"></div>
+            <span>Now accepting new projects</span>
+          </div>
+          <h1 class="hero-title">
+            Build a brand people <span>remember</span>.
+          </h1>
+          <p class="hero-subtitle">
+            A minimal, modern landing page template you can bend into anything: fashion label,
+            studio, personal portfolio, YouTube brand, or your next startup.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn-primary">
+              Get in touch →
+            </a>
+            <a href="#showcase" class="btn-ghost">
+              View work
+            </a>
+            <span class="hero-note">No code tools needed — just edit this file.</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick stats">
+          <p class="hero-card-title">Snapshot</p>
+          <div class="hero-stat-grid">
+            <div class="hero-stat">
+              <h3>5+</h3>
+              <p>Brands you can run from this single layout.</p>
+            </div>
+            <div class="hero-stat">
+              <h3>1</h3>
+              <p>Simple file: copy, edit, upload, done.</p>
+            </div>
+            <div class="hero-stat">
+              <h3>∞</h3>
+              <p>Ways to customize colors & content.</p>
+            </div>
+          </div>
+          <div class="hero-pill">
+            <span>Tip:</span>
+            <span>Use this as the base for OZOS / MRIG / Y-studio.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">About</p>
+          <h2 class="section-title">Tell people who you are.</h2>
+          <p class="section-subtitle">
+            Replace this with your real story: where you're from, what you create,
+            and why your brand exists. Keep it short, confident, and human.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Offer</p>
+          <h2 class="section-title">What you can do for people.</h2>
+          <p class="section-subtitle">
+            Use these cards for products, services, or content formats — tweak titles & text
+            to match your world (fashion, music, real estate, consulting, etc.).
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <span>01</span>
+            <h3>Primary Service / Product</h3>
+            <p>
+              Describe your main thing in one or two sentences. Clear, specific, and focused
+              on the benefit for your customer.
+            </p>
+          </article>
+
+          <article class="card">
+            <span>02</span>
+            <h3>Signature Experience</h3>
+            <p>
+              Maybe it's custom styling, full project handling, or a done-for-you solution.
+              This is where you stand out.
+            </p>
+          </article>
+
+          <article class="card">
+            <span>03</span>
+            <h3>Support / Extras</h3>
+            <p>
+              Add-ons like consultation, long-term support, or exclusive community access can
+              live here.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase -->
+    <section id="showcase">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Showcase</p>
+          <h2 class="section-title">Show what's possible.</h2>
+          <p class="section-subtitle">
+            Swap this with real photos, mockups, or project summaries — people trust what they can see.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-main">
+            <div class="gallery-main-content">
+              <h3>Flagship project / collection</h3>
+              <p>
+                Short story about your best work or collection — what made it special and what result it created.
+              </p>
+            </div>
+            <span class="badge">Featured</span>
+          </div>
+
+          <div class="gallery-side">
+            <div>
+              <h3>Highlight a second win</h3>
+              <p>
+                Quick blurb about another strong piece of work: a collab, a client, or a viral moment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Let’s talk.</h2>
+          <p class="section-subtitle">
+            Use this section to invite people to DM, email, or call you. Keep one clear call-to-action.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p>
+              Prefer direct messages? Replace this with your Instagram, WhatsApp, or email instructions.
+              Example: “DM @yourhandle with your idea and budget.”
+            </p>
+            <div class="contact-details">
+              <div><strong>Email:</strong> hello@yourbrand.com</div>
+              <div><strong>Phone / WhatsApp:</strong> +91-00000-00000</div>
+              <div><strong>Instagram:</strong> @yourbrand</div>
+            </div>
+          </div>
+
+          <form onsubmit="event.preventDefault(); alert('This is a static demo form. Connect it to a backend or form service.');">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="message">Project / message</label>
+              <textarea id="message" placeholder="Tell me what you’re planning..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">
+              Send message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Your Brand Name. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
